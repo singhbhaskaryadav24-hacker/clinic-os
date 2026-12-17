@@ -7,7 +7,7 @@ import { PinLockScreen } from "@/components/admin/PinLockScreen";
 import { SoloAdminDashboard } from "@/components/admin/SoloAdminDashboard";
 import { useClinicWorkspace } from "@/hooks/useClinicWorkspace";
 import { useLocalStorageValue } from "@/hooks/useLocalStorageValue";
-import { LOCAL_STORAGE_KEYS } from "@/lib/constants";
+import { DEFAULT_ADMIN_PIN, LOCAL_STORAGE_KEYS } from "@/lib/constants";
 
 export function ClinicAdminPortal({ slug }: { slug: string }) {
   const { snapshot, derived, nowMs } = useClinicWorkspace(slug);
@@ -53,6 +53,11 @@ export function ClinicAdminPortal({ slug }: { slug: string }) {
       <PinLockScreen
         title={clinic.doctorName}
         subtitle={`${clinic.clinicName} • डॉक्टर पैनल`}
+        hintText={
+          clinic.adminPin === DEFAULT_ADMIN_PIN
+            ? `डिफ़ॉल्ट PIN: ${DEFAULT_ADMIN_PIN}`
+            : "अपना 4-अंकों का Doctor PIN दर्ज करें"
+        }
         photoUrl={clinic.doctorPhotoUrl}
         expectedPin={clinic.adminPin}
         synced={snapshot.synced}
